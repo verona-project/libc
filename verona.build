@@ -1,9 +1,8 @@
 (static-library
   libc
-  (version "0.1.0")
   (root libc)
   (module-path "src")
-  (module-path "../base/src")
+  (library base (link static))
   (target native)
   (optimize 0))
 
@@ -12,8 +11,8 @@
   (root libc-tests)
   (module-path "src")
   (module-path "tests")
-  (module-path "../base/src")
-  (module-path "../testing/src")
+  (library base (link static))
+  (library testing (link static))
   (native-library "m" (link dynamic))
   (target native)
   (optimize 0))
