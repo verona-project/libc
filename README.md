@@ -97,11 +97,14 @@ dynamic loading and pthread calls may also need `libdl` and `libpthread`.
 | `libc.dynamic` | `dlopen`, `dlsym`, `dlerror`, `dlclose` |
 | `libc.random` | `arc4random-uniform` |
 
-Use the source modules from another project's build file:
+Use the libc package from another project's build manifest:
 
 ```lisp
-(module-path "../libc/src")
+(library libc (link static))
 ```
+
+The package source and archive are resolved from the configured
+`VERONA_SOURCE_DIR/libc/src` and `VERONA_LIBRARY_DIR/libc` roots.
 
 Then import the module in Verona source:
 
